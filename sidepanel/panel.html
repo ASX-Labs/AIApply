@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIApply</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <img src="../icons/icon48.png" class="logo-icon" alt="">
+      <span class="logo-text">AIApply</span>
+    </div>
+    <button id="btnSettings" class="icon-btn" title="Settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Job card -->
+  <div id="jobCard" class="job-card hidden">
+    <div class="job-info">
+      <div id="jobTitle" class="job-title-text"></div>
+      <div id="jobMeta" class="job-meta"></div>
+    </div>
+    <div id="scoreRing" class="score-ring" title="Resume match score">
+      <svg viewBox="0 0 36 36">
+        <circle class="ring-bg" cx="18" cy="18" r="15.9"/>
+        <circle id="scoreArc" class="ring-arc" cx="18" cy="18" r="15.9"/>
+      </svg>
+      <span id="scoreNum" class="score-num">—</span>
+    </div>
+  </div>
+
+  <!-- No job state -->
+  <div id="noJob" class="empty-state">
+    <div class="empty-icon">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="7" width="20" height="14" rx="2"/>
+        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+        <line x1="12" y1="12" x2="12" y2="16"/>
+        <line x1="10" y1="14" x2="14" y2="14"/>
+      </svg>
+    </div>
+    <p class="empty-title">No job detected</p>
+    <p class="empty-sub">Open a job listing on LinkedIn, Indeed, Glassdoor, Lever, Greenhouse, or Workday</p>
+  </div>
+
+  <!-- No resume warning -->
+  <div id="noResume" class="warning-banner hidden">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    No resume saved — <button id="btnGoSettings" class="link-btn">Add in Settings</button>
+  </div>
+
+  <!-- Tab navigation -->
+  <nav id="tabNav" class="tab-nav hidden">
+    <button class="tab-btn active" data-tab="analyze">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Analyze
+    </button>
+    <button class="tab-btn" data-tab="resume">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Resume
+    </button>
+    <button class="tab-btn" data-tab="cover">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Cover
+    </button>
+    <button class="tab-btn" data-tab="interview">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Interview
+    </button>
+    <button class="tab-btn" data-tab="followup">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Follow-up
+    </button>
+    <button class="tab-btn" data-tab="tracker">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Tracker
+    </button>
+  </nav>
+
+  <!-- Tab content -->
+  <main id="main" class="hidden">
+
+    <!-- ANALYZE TAB -->
+    <div id="tab-analyze" class="tab-pane active">
+      <div class="tab-actions">
+        <button id="btnScore" class="btn-primary full-width">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Score My Resume
+        </button>
+        <button id="btnSalary" class="btn-secondary full-width">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Salary Insights
+        </button>
+      </div>
+      <div id="analyzeOutput" class="output-area"></div>
+    </div>
+
+    <!-- RESUME TAB -->
+    <div id="tab-resume" class="tab-pane">
+      <div class="tab-actions">
+        <button id="btnTailor" class="btn-primary full-width">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Tailor Resume for This Job
+        </button>
+      </div>
+      <div id="resumeOutput" class="output-area"></div>
+    </div>
+
+    <!-- COVER LETTER TAB -->
+    <div id="tab-cover" class="tab-pane">
+      <div class="tab-actions">
+        <button id="btnCover" class="btn-primary full-width">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Generate Cover Letter
+        </button>
+      </div>
+      <div id="coverOutput" class="output-area"></div>
+    </div>
+
+    <!-- INTERVIEW TAB -->
+    <div id="tab-interview" class="tab-pane">
+      <div class="tab-actions">
+        <button id="btnInterview" class="btn-primary full-width">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Generate Interview Prep
+        </button>
+      </div>
+      <div id="interviewOutput" class="output-area"></div>
+    </div>
+
+    <!-- FOLLOW-UP TAB -->
+    <div id="tab-followup" class="tab-pane">
+      <div class="followup-types">
+        <button class="followup-type-btn active" data-type="after_apply">After Applying</button>
+        <button class="followup-type-btn" data-type="after_interview">After Interview</button>
+        <button class="followup-type-btn" data-type="no_response">No Response</button>
+        <button class="followup-type-btn" data-type="offer_negotiation">Negotiate Offer</button>
+      </div>
+      <div class="tab-actions">
+        <button id="btnFollowUp" class="btn-primary full-width">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Generate Email
+        </button>
+      </div>
+      <div id="followupOutput" class="output-area"></div>
+    </div>
+
+    <!-- TRACKER TAB -->
+    <div id="tab-tracker" class="tab-pane">
+      <div class="tracker-header">
+        <div id="trackerStats" class="tracker-stats"></div>
+        <div class="tracker-toolbar">
+          <button id="btnTrackCurrent" class="btn-secondary">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Save Current Job
+          </button>
+        </div>
+      </div>
+      <div id="trackerList" class="tracker-list"></div>
+    </div>
+
+  </main>
+
+  <!-- Copy bar (appears when content is generated) -->
+  <div id="copyBar" class="copy-bar hidden">
+    <button id="btnCopy" class="btn-copy">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy
+    </button>
+    <button id="btnExport" class="btn-export">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export .txt
+    </button>
+  </div>
+
+  <script src="panel.js"></script>
+</body>
+</html>

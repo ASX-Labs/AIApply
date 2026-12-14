@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "AIApply",
+  "version": "1.0.0",
+  "description": "Land more interviews. AI-powered resume scoring, tailoring, cover letters, and interview prep — right on the job listing.",
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://linkedin.com/*",
+    "https://www.indeed.com/*",
+    "https://indeed.com/*",
+    "https://www.glassdoor.com/*",
+    "https://glassdoor.com/*",
+    "https://*.lever.co/*",
+    "https://boards.greenhouse.io/*",
+    "https://*.greenhouse.io/*",
+    "https://*.workday.com/*",
+    "https://jobs.ashby.io/*",
+    "https://*.ashbyhq.com/*",
+    "https://*.smartrecruiters.com/*",
+    "https://*.workable.com/*",
+    "https://*.myworkdayjobs.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  },
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://www.indeed.com/viewjob*",
+        "https://www.indeed.com/job/*",
+        "https://www.glassdoor.com/job-listing/*",
+        "https://www.glassdoor.com/Jobs/*",
+        "https://*.lever.co/*",
+        "https://boards.greenhouse.io/*",
+        "https://*.greenhouse.io/jobs/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://jobs.ashby.io/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.smartrecruiters.com/*/jobs/*",
+        "https://*.workable.com/jobs/*"
+      ],
+      "js": ["content/job_detector.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+A" },
+      "description": "Open AIApply panel"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "AIApply"
+  },
+  "options_page": "options/options.html"
+}
